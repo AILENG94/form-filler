@@ -537,7 +537,9 @@ export default {
       { top: 220.3, bottom: 196.5, label: 'B(i). New Title' }, { top: 196.5, bottom: 174.2, label: 'B(i). New Country of Birth' },
       { top: 174.2, bottom: 151.3, label: 'B(i). New Nationality' }] }],
     // B(ii): TIN and SST numbers
-    tables: [{ page: 2, name: 'B(ii)', cols: [61, 293, 525], heads: ['Tax Identification No. (TIN)', 'SST Registration No.'], rows: [749.5, 698.2] }],
+    // B(ii): TIN and SST numbers. C: a text box inside the "Old Signature" box.
+    tables: [{ page: 2, name: 'B(ii)', cols: [61, 293, 525], heads: ['Tax Identification No. (TIN)', 'SST Registration No.'], rows: [749.5, 698.2] },
+      { page: 2, name: 'C. Change of Signature', cols: [61.5, 292.5], heads: ['Old Signature'], rows: [674, 621.5] }],
   },
   'TAX RESIDENCY - CSD-PSF43': {
     finder: false,
