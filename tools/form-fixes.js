@@ -860,14 +860,8 @@ const fixes = {
     // The 2nd/3rd nominee blocks on p2 and the non-agent witness block on p3 stay blank.
     ...nominationPeople(),
     leftovers: false,
-    // Page 5 witness block: the witness is always the agent, so the address is always filled in
-    mapItems: [
-      { page: 5, label: /^Witness to consent – Mailing Address \(line 1\)/, key: 'agentAddress' },
-      { page: 5, label: /^Witness to consent – Mailing Address \(line 2\)/, key: 'agentAddress2' },
-      { page: 5, label: /^Witness to consent – Postcode/, key: 'agentPostcode' },
-      { page: 5, label: /^Witness to consent – Town/, key: 'agentTown' },
-      { page: 5, label: /^Witness to consent – Country/, key: 'agentCountry' },
-    ],
+    // Page 5, top "Witness Details" block: its address is left blank (only the consent table's witness column below has
+    // the agent's address).
     // everything on the people / witness / table blocks is built explicitly above, so the generic finder's guesses there are dropped
     dropItems: [
       { page: 1, kind: 'text' }, { page: 1, label: /^(Nominee|Trustee|Blank)/ },
