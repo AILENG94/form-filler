@@ -515,8 +515,29 @@ function readAddress(lines, i, section, set) {
   return j - i;
 }
 
+// "Are you a Muslim?" / "Religion: Islam" / "Do you have any children? Yes, 2" in any of the usual ways of writing it.
+function readFamily(text, out) {
+  for (const raw of String(text).split(/\r?\n/)) {
+    const l = raw.replace(/^[\s•·*>\-]+/, '').replace(/^\d\s*[).]\s*/, '').replace(/\s+/g, ' ').trim();
+    const yes = w => (/^(yes|ya|y)$/i.test(w) ? 'Yes' : 'No');
+    let m;
+    if ((m = l.match(/^(?:are you (?:a )?)?muslim\s*\??\s*[:=\-]?\s*(yes|no|ya|tidak|y|n)\b/i))) out.muslim ??= yes(m[1]);
+    else if (/^non[- ]?muslim\b/i.test(l)) out.muslim ??= 'No';
+    else if ((m = l.match(/^(?:religion|agama)\s*[:=\-]?\s*(islam|muslim|buddh\w*|hindu\w*|christ\w*|kristian|catholic|sikh|tao\w*|none)\b/i))) out.muslim ??= /^(islam|muslim)$/i.test(m[1]) ? 'Yes' : 'No';
+    const count = l.match(/(?:\bno\.?|\bnumber|\bbil(?:angan)?)\s*(?:of\s*)?(?:children|child|anak)(?:\s*is)?\s*\??\s*[:=\-]?\s*(\d{1,2})\b/i);
+    if (count) out.childrenCount ??= count[1];
+    if ((m = l.match(/^(?:do you have (?:any )?)?(?:children|child|anak)\s*\??\s*[:=\-]?\s*(yes|no(?!\.? of)|ya|tidak|none|nil|\d{1,2})\b(.*)$/i))) {
+      const n = /^\d/.test(m[1]) ? m[1] : (m[2].match(/\b(\d{1,2})\b/) || [])[1];
+      if (n) out.childrenCount ??= n;
+      out.hasChildren ??= /^\d/.test(m[1]) ? (+m[1] ? 'Yes' : 'No') : yes(m[1]);
+    }
+  }
+  if (+out.childrenCount > 0) out.hasChildren ??= 'Yes';
+}
+
 export function parseDetails(text) {
   const out = {};
+  readFamily(text, out);
   const set = (key, raw) => {
     if (!key || key in out) return false;
     const v = validate(key, raw);

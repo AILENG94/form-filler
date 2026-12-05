@@ -1,6 +1,6 @@
 {
  "form": "NEW BUSINESS/NOMINATION FORM - NBZ-FNOMI-V07-082025.pdf",
- "saved": "2026-11-15T18:26:51.466Z",
+ "saved": "2026-12-05T01:09:55.543Z",
  "fields": [
   {
    "key": "signDate",
@@ -758,6 +758,24 @@
    ],
    "y": 781.7604,
    "h": 15.360000000000014
+  },
+  {
+   "key": "childrenCount",
+   "page": 1,
+   "type": "comb",
+   "cells": [
+    {
+     "x": 533.5,
+     "w": 10
+    },
+    {
+     "x": 543.5,
+     "w": 11
+    }
+   ],
+   "y": 707.8403999999999,
+   "h": 10.56000000000006,
+   "right": true
   },
   {
    "key": "nominee1Name",
@@ -8067,6 +8085,42 @@
    "size": 5.663999999999942
   },
   {
+   "type": "check",
+   "size": 7,
+   "page": 1,
+   "x": 449.3,
+   "y": 725.9,
+   "key": "muslim",
+   "when": "No"
+  },
+  {
+   "type": "check",
+   "size": 7,
+   "page": 1,
+   "x": 489.3,
+   "y": 725.9,
+   "key": "muslim",
+   "when": "Yes"
+  },
+  {
+   "type": "check",
+   "size": 7,
+   "page": 1,
+   "x": 396.9,
+   "y": 708.9,
+   "key": "hasChildren",
+   "when": "No"
+  },
+  {
+   "type": "check",
+   "size": 7,
+   "page": 1,
+   "x": 436.9,
+   "y": 708.9,
+   "key": "hasChildren",
+   "when": "Yes"
+  },
+  {
    "key": "nominee1Gender",
    "when": "Male",
    "page": 1,
@@ -9170,40 +9224,6 @@
    "y": 629.9603999999999,
    "h": 14.160000000000082,
    "key": "agentCountry"
-  },
-  {
-   "type": "check",
-   "page": 1,
-   "x": 449.342,
-   "y": 725.8524,
-   "size": 6.815999999999986,
-   "when": "No",
-   "item": {
-    "label": "Are you a Muslim? (column 1, row 1)",
-    "kind": "choice",
-    "options": [
-     "No",
-     "Yes"
-    ]
-   },
-   "key": "q_are_you_a_muslim_column_1_row_1"
-  },
-  {
-   "type": "check",
-   "page": 1,
-   "x": 489.342,
-   "y": 725.8524,
-   "size": 6.815999999999986,
-   "when": "Yes",
-   "item": {
-    "label": "Are you a Muslim? (column 2, row 1)",
-    "kind": "choice",
-    "options": [
-     "No",
-     "Yes"
-    ]
-   },
-   "key": "q_are_you_a_muslim_column_2_row_1"
   },
   {
    "type": "check",
@@ -11018,28 +11038,6 @@
   {
    "extra": true,
    "type": "comb",
-   "page": 1,
-   "cells": [
-    {
-     "x": 533.5,
-     "w": 10
-    },
-    {
-     "x": 543.5,
-     "w": 11
-    }
-   ],
-   "y": 707.8403999999999,
-   "h": 10.56000000000006,
-   "item": {
-    "label": "Number of children",
-    "kind": "text"
-   },
-   "key": "q_number_of_children"
-  },
-  {
-   "extra": true,
-   "type": "comb",
    "page": 5,
    "cells": [
     {
@@ -11328,42 +11326,6 @@
     ]
    },
    "key": "q_trustee_2_tel_no_is_an_office_number"
-  },
-  {
-   "extra": true,
-   "type": "check",
-   "page": 1,
-   "x": 396.9,
-   "y": 708.9,
-   "size": 7.2,
-   "when": "No",
-   "item": {
-    "label": "Do you have any children?",
-    "kind": "choice",
-    "options": [
-     "No",
-     "Yes"
-    ]
-   },
-   "key": "q_do_you_have_any_children"
-  },
-  {
-   "extra": true,
-   "type": "check",
-   "page": 1,
-   "x": 436.9,
-   "y": 708.9,
-   "size": 7.2,
-   "when": "Yes",
-   "item": {
-    "label": "Do you have any children?",
-    "kind": "choice",
-    "options": [
-     "No",
-     "Yes"
-    ]
-   },
-   "key": "q_do_you_have_any_children"
   },
   {
    "extra": true,

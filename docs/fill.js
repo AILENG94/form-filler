@@ -43,6 +43,9 @@ export function resolveValue(key, customer, opts = {}) {
     const o = String(customer.ownerName || '').trim().toUpperCase(), l = String(customer.laName || '').trim().toUpperCase();
     v = o && l && o !== l ? 'PARENTS' : '';
   }
+  // A number of children answers "Do you have any children?"; with "No" the number boxes stay empty.
+  if (key === 'hasChildren' && !v && String(customer.childrenCount || '').trim()) v = +customer.childrenCount > 0 ? 'Yes' : 'No';
+  if (key === 'childrenCount' && (customer.hasChildren === 'No' || +v === 0)) v = '';
   if (key === 'laAge') {
     const m = String(customer.laDob || customer.ownerDob || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     if (m) {

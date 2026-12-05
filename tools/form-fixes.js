@@ -81,9 +81,6 @@ function nominationPeople() {
       ],
       itemRows: [{ page: 4, row: cob + 2, label: `Trustee ${n} – Country of Birth – others (please state)` }],
     })),
-    // page 1: "Do you have any children?" (No / Yes) and how many
-    { itemTicks: [{ page: 1, x: 396, y: 708, w: 9, h: 9, label: 'Do you have any children?', when: 'No' }, { page: 1, x: 436, y: 708, w: 9, h: 9, label: 'Do you have any children?', when: 'Yes' }],
-      itemRows: [{ page: 1, row: 15, label: 'Number of children' }] },
     // consent signature dates, one per signer
     { itemRows: [17, 18, 19, 20].map((row, i) => ({ page: 5, row, label: `Consent signature date – Signer ${i + 1}` })) },
   ];
@@ -924,6 +921,16 @@ addressBlock('GE DIRECT CREDIT FORM', 1, [11, 13, 14], [...A3, 'state']);
 for (const n of [1, 2]) {
   const key = `nominee${n}Address`, lines = [key, key + '2', key + '3'];
   for (const r of fixes['GMBIS-NOMINEE'].rows2.filter(r => r.key === key)) r.lines = lines;
+}
+
+// Nomination page 1: "Are you a Muslim?" and "Do you have any children? / how many" fill from the customer's details.
+{
+  const fix = fixes['NOMINATION FORM - NBZ-FNOMI'];
+  fix.dropItems = [...(fix.dropItems || []), /muslim/i, /any children|number of children/i];
+  fix.ticks = [...(fix.ticks || []),
+    { page: 1, x: 449.3, y: 725.9, size: 7, key: 'muslim', when: 'No' }, { page: 1, x: 489.3, y: 725.9, size: 7, key: 'muslim', when: 'Yes' },
+    { page: 1, x: 396.9, y: 708.9, size: 7, key: 'hasChildren', when: 'No' }, { page: 1, x: 436.9, y: 708.9, size: 7, key: 'hasChildren', when: 'Yes' }];
+  fix.rows = [...(fix.rows || []), { page: 1, row: 15, key: 'childrenCount', right: true }];
 }
 
 export default fixes;
