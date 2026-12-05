@@ -156,6 +156,8 @@ export async function fillPdf(PDFLib, bytes, layout, customer, opts = {}) {
       chars.forEach((ch, i) => {
         const c = f.cells[i];
         if (!ch || !c) return;
+        // cover a grey hint printed inside the box ("d d m m y y")
+        if (f.clear) page.drawRectangle({ x: c.x + 1, y: f.y + 1, width: c.w - 2, height: f.h - 2, color: rgb(1, 1, 1) });
         const w = font.widthOfTextAtSize(ch, size);
         page.drawText(ch, { x: c.x + (c.w - w) / 2, y: f.y + (f.h - size * 0.72) / 2, size, font, color: ink });
       });
@@ -163,7 +165,10 @@ export async function fillPdf(PDFLib, bytes, layout, customer, opts = {}) {
     }
     const value = safe(font, valueFor(f, customer, opts));
     if (!value) continue;
-    if (f.type === 'check') {
+    if (f.type === 'check' && f.circle) { // "F / M": ring the chosen letter
+      const r = (f.size || 9) / 2;
+      page.drawEllipse({ x: f.x + r, y: f.y + r, xScale: r, yScale: r, borderColor: ink, borderWidth: 1 });
+    } else if (f.type === 'check') {
       const s = f.size || 9;
       page.drawLine({ start: { x: f.x, y: f.y + s * 0.45 }, end: { x: f.x + s * 0.35, y: f.y + s * 0.1 }, thickness: 1.3, color: ink });
       page.drawLine({ start: { x: f.x + s * 0.35, y: f.y + s * 0.1 }, end: { x: f.x + s, y: f.y + s }, thickness: 1.3, color: ink });

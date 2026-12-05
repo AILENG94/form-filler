@@ -172,6 +172,8 @@ function renderFields() {
   state.used = new Set(list.map(o => o.key));
   // "State name of country" beside the telephone number: filled in as Malaysia, and can be changed.
   if (state.used.has('telCountry')) state.customer.telCountry ??= 'Malaysia';
+  // details already entered on another form: date of birth and gender follow from the NRIC here too
+  for (const k of Object.keys(state.customer)) if (/Nric$/.test(k) && state.customer[k]) applyDerived(k);
   const box = $('#fields');
   if (!list.length) { box.innerHTML = '<div class="empty"><p>This form has nothing for you to fill in.</p></div>'; return; }
   let page = 0;
@@ -192,6 +194,8 @@ function applyDerived(changedKey) {
   if (!/Nric$/.test(changedKey)) return;
   const d = fromNric(state.customer[changedKey]);
   if (!d) return;
+  // Multi Biz Protector asks for nationality: a Malaysian NRIC fills it as Malaysian (can be changed, e.g. for a PR holder)
+  if (changedKey === 'ownerNric' && /Multi Biz/i.test(state.form?.id || '') && state.used.has('ownerNationality')) state.customer.ownerNationality ||= 'Malaysian';
   for (const [key, value] of [[changedKey.replace(/Nric$/, 'Dob'), d.dob], [changedKey.replace(/Nric$/, 'Gender'), d.gender]]) {
     if (state.customer[key] || !state.used.has(key)) continue;
     state.customer[key] = value;

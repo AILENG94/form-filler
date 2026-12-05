@@ -645,13 +645,13 @@ const fixes = {
   },
   'Epaymentauth': {
     // Beneficiary = the policyholder (company if given). Bank code / SWIFT / IBAN are left for the customer.
-    keep: [{ page: 1, key: 'bankAccNo' }, { page: 1, key: 'postcode' }],
+    keep: [{ page: 1, key: 'bankAccNo' }],
     rows: [
       { page: 1, span: [2, 4], key: 'holderName' }, { page: 1, span: [5, 7], key: 'holderName', cont: true },
       { page: 1, row: [8, 9, 10, 11], key: 'ownerNric' },
       { page: 1, span: [12, 14], key: 'companyRegNo' },
       { page: 1, span: [15, 19], key: 'address1' }, { page: 1, span: [20, 24], key: 'address2' },
-      { page: 1, span: [25, 27], key: 'town' }, { page: 1, span: [29, 34], key: 'state' },
+      { page: 1, row: [32, 34], from: 2, key: 'postcode' },
       { page: 1, span: [35, 39], key: 'email' }, { page: 1, span: [40, 44], key: 'email', cont: true },
       { page: 2, span: [0, 2], key: 'email' }, { page: 2, span: [3, 5], key: 'email', cont: true },
       { page: 2, row: 6, key: 'mobile' },
@@ -914,8 +914,9 @@ function addressBlock(name, page, rows, lines, key = lines[0]) {
 }
 addressBlock("CLAIMANT'S STATEMENT-CLM-ACFAC", 1, [12, 13, 14], A3);
 addressBlock('GE HB Claim Form', 1, [11, 12, 13], A3);
-addressBlock('Epaymentauth', 1, [[15, 19], [20, 24], [25, 27], [29, 34]], [...A3, 'town', 'state']);
-addressBlock('Multi Biz Protector', 5, [11, 12, 13, 14], [...A3, 'town', 'state']);
+addressBlock('Epaymentauth', 1, [[15, 19], [20, 24], [25, 28], [29, 31]], [...A3, 'town', 'state']);
+// (the third and fourth address rows stop before the "Postcode" box and its letter boxes)
+addressBlock('Multi Biz Protector', 5, [11, 12, 13, 14, 15, 16, 17], [...A3, 'town', 'state']);
 addressBlock('GE DIRECT CREDIT FORM', 1, [11, 13, 14], [...A3, 'state']);
 // Group nominee form: nominee 1 and 2 mailing address, three rows each.
 for (const n of [1, 2]) {
@@ -938,5 +939,14 @@ fixes['PERSON CHANGES - CSD-PSF01A'].text = [...(fixes['PERSON CHANGES - CSD-PSF
 
 // Person Changes, A: "House or H/P Tel No. (State Name of Country)" - Malaysia for a +60 number.
 fixes['PERSON CHANGES - CSD-PSF01A'].lines.push({ page: 1, line: 51, key: 'telCountry' });
+
+// Multi Biz p5: "Gender: F / M" - circle the letter; the date-of-birth boxes have grey "d d m m y y" hints to cover.
+{
+  const fix = fixes['Multi Biz Protector'];
+  fix.rows = fix.rows.map(r => (r.page === 5 && r.key === 'ownerDob' ? { ...r, clear: true } : r));
+  fix.ticks = [...(fix.ticks || []),
+    { page: 5, x: 365.3, y: 178.6, size: 9.2, key: 'ownerGender', when: 'Female', circle: true },
+    { page: 5, x: 376.6, y: 178.6, size: 9.2, key: 'ownerGender', when: 'Male', circle: true }];
+}
 
 export default fixes;
