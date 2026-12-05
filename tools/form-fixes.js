@@ -219,7 +219,7 @@ function ilpFix() {
   };
 }
 
-export default {
+const fixes = {
   // ---------------- NEW BUSINESS ----------------
   'AMENDMENET - NBZ-FRQAM': {
     // The address boxes are not filled from the customer's details on this form: they stay blank as typed-in items.
@@ -898,3 +898,12 @@ export default {
     ],
   },
 };
+
+// "Name of Life Assured" in the page-1 header: write it on the underline, to the right of the two-language label.
+for (const [name, line] of [['DISCHARGE VOUCHER (ILP)', 17], ['DISCHARGE VOUCHER (TRAD)', 15], ['ILP APPLICATION FOR AMENDMENT', 11], ['PERSON CHANGES - CSD-PSF01A', 15]]) {
+  const fix = fixes[name];
+  fix.drop = [...(fix.drop || []), { page: 1, key: 'laName' }];
+  fix.lines = [...(fix.lines || []), { page: 1, line, key: 'laName' }];
+}
+
+export default fixes;
