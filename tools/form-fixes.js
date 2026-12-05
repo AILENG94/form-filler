@@ -88,7 +88,9 @@ function nominationPeople() {
   const grids = [{
     page: 5, cols: [125.8, 235.8, 344.8, 453.4, 562.8], heads: ['Signer 1', 'Signer 2', 'Signer 3', 'Signer 4'],
     rows: [
-      { top: 443.5, bottom: 417.0, label: 'Consent – Name' }, { top: 417.0, bottom: 390.9, label: 'Consent – NRIC / Passport No.' },
+      // consent signers 1 and 2 are the trustees, whenever trustee details are filled in
+      { top: 443.5, bottom: 417.0, label: 'Consent – Name', map: { 0: 'trustee1Name', 1: 'trustee2Name' } },
+      { top: 417.0, bottom: 390.9, label: 'Consent – NRIC / Passport No.', map: { 0: 'trustee1Nric', 1: 'trustee2Nric' } },
       { top: 301.5, bottom: 271.4, label: 'Consent witness – Name', map: { 0: 'agentName' } },
       { top: 271.4, bottom: 240.9, label: 'Consent witness – IAC No.', map: { 0: 'agentCode' } },
       { top: 229.2, bottom: 204.1, label: 'Consent witness – NRIC / Passport No.', map: { 0: 'agentNric' } },

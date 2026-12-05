@@ -1,6 +1,6 @@
 {
  "form": "NEW BUSINESS/NOMINATION FORM - NBZ-FNOMI-V07-082025.pdf",
- "saved": "2026-12-05T01:09:55.543Z",
+ "saved": "2026-12-05T01:54:59.027Z",
  "fields": [
   {
    "key": "signDate",
@@ -8682,6 +8682,42 @@
    "type": "text",
    "page": 5,
    "x": 128.8,
+   "y": 427.25,
+   "w": 104.00000000000001,
+   "size": 8.5,
+   "key": "trustee1Name"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "x": 238.8,
+   "y": 427.25,
+   "w": 103,
+   "size": 8.5,
+   "key": "trustee2Name"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "x": 128.8,
+   "y": 400.95,
+   "w": 104.00000000000001,
+   "size": 8.5,
+   "key": "trustee1Nric"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "x": 238.8,
+   "y": 400.95,
+   "w": 103,
+   "size": 8.5,
+   "key": "trustee2Nric"
+  },
+  {
+   "type": "text",
+   "page": 5,
+   "x": 128.8,
    "y": 283.45,
    "w": 104.00000000000001,
    "size": 8.5,
@@ -11331,34 +11367,6 @@
    "extra": true,
    "type": "text",
    "page": 5,
-   "x": 128.8,
-   "y": 427.25,
-   "w": 104.00000000000001,
-   "size": 8.5,
-   "item": {
-    "label": "Consent – Name – Signer 1",
-    "kind": "text"
-   },
-   "key": "q_consent_name_signer_1"
-  },
-  {
-   "extra": true,
-   "type": "text",
-   "page": 5,
-   "x": 238.8,
-   "y": 427.25,
-   "w": 103,
-   "size": 8.5,
-   "item": {
-    "label": "Consent – Name – Signer 2",
-    "kind": "text"
-   },
-   "key": "q_consent_name_signer_2"
-  },
-  {
-   "extra": true,
-   "type": "text",
-   "page": 5,
    "x": 347.8,
    "y": 427.25,
    "w": 102.59999999999997,
@@ -11382,34 +11390,6 @@
     "kind": "text"
    },
    "key": "q_consent_name_signer_4"
-  },
-  {
-   "extra": true,
-   "type": "text",
-   "page": 5,
-   "x": 128.8,
-   "y": 400.95,
-   "w": 104.00000000000001,
-   "size": 8.5,
-   "item": {
-    "label": "Consent – NRIC / Passport No. – Signer 1",
-    "kind": "text"
-   },
-   "key": "q_consent_nric_passport_no_signer_1"
-  },
-  {
-   "extra": true,
-   "type": "text",
-   "page": 5,
-   "x": 238.8,
-   "y": 400.95,
-   "w": 103,
-   "size": 8.5,
-   "item": {
-    "label": "Consent – NRIC / Passport No. – Signer 2",
-    "kind": "text"
-   },
-   "key": "q_consent_nric_passport_no_signer_2"
   },
   {
    "extra": true,
