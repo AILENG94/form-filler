@@ -906,4 +906,24 @@ for (const [name, line] of [['DISCHARGE VOUCHER (ILP)', 17], ['DISCHARGE VOUCHER
   fix.lines = [...(fix.lines || []), { page: 1, line, key: 'laName' }];
 }
 
+// Address blocks with a third row of boxes: line 1, 2 and 3 each start on their own row.
+const A3 = ['address1', 'address2', 'address3'];
+function addressBlock(name, page, rows, lines, key = lines[0]) {
+  const fix = fixes[name];
+  const used = new Set(rows.map(r => JSON.stringify(r)));
+  fix.drop = [...(fix.drop || []), ...['address1', 'address2', 'town', 'state'].filter(k => lines.includes(k)).map(k => ({ page, key: k }))];
+  fix.rows = (fix.rows || []).filter(r => !(r.page === page && used.has(JSON.stringify(r.span || r.row))));
+  fix.rows.push(...rows.map((r, i) => ({ page, ...(Array.isArray(r) ? { span: r } : { row: r }), key, lines, ...(i ? { cont: true } : {}) })));
+}
+addressBlock("CLAIMANT'S STATEMENT-CLM-ACFAC", 1, [12, 13, 14], A3);
+addressBlock('GE HB Claim Form', 1, [11, 12, 13], A3);
+addressBlock('Epaymentauth', 1, [[15, 19], [20, 24], [25, 27], [29, 34]], [...A3, 'town', 'state']);
+addressBlock('Multi Biz Protector', 5, [11, 12, 13, 14], [...A3, 'town', 'state']);
+addressBlock('GE DIRECT CREDIT FORM', 1, [11, 13, 14], [...A3, 'state']);
+// Group nominee form: nominee 1 and 2 mailing address, three rows each.
+for (const n of [1, 2]) {
+  const key = `nominee${n}Address`, lines = [key, key + '2', key + '3'];
+  for (const r of fixes['GMBIS-NOMINEE'].rows2.filter(r => r.key === key)) r.lines = lines;
+}
+
 export default fixes;

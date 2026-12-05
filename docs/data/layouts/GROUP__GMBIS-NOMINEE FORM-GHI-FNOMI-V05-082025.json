@@ -1,6 +1,6 @@
 {
  "form": "GROUP/GMBIS-NOMINEE FORM-GHI-FNOMI-V05-082025.pdf",
- "saved": "2026-11-01T19:24:54.043Z",
+ "saved": "2026-12-05T00:55:16.655Z",
  "fields": [
   {
    "key": "policyNo",
@@ -842,7 +842,12 @@
     }
    ],
    "y": 496.2804,
-   "h": 15.120000000000005
+   "h": 15.120000000000005,
+   "lines": [
+    "nominee1Address",
+    "nominee1Address2",
+    "nominee1Address3"
+   ]
   },
   {
    "key": "nominee1Address",
@@ -992,7 +997,12 @@
    ],
    "y": 481.5204,
    "h": 15.120000000000005,
-   "cont": true
+   "cont": true,
+   "lines": [
+    "nominee1Address",
+    "nominee1Address2",
+    "nominee1Address3"
+   ]
   },
   {
    "key": "nominee1Address",
@@ -1142,7 +1152,12 @@
    ],
    "y": 466.7604,
    "h": 15.120000000000005,
-   "cont": true
+   "cont": true,
+   "lines": [
+    "nominee1Address",
+    "nominee1Address2",
+    "nominee1Address3"
+   ]
   },
   {
    "key": "nominee1Postcode",
@@ -1658,7 +1673,12 @@
     }
    ],
    "y": 138.9204,
-   "h": 15.120000000000005
+   "h": 15.120000000000005,
+   "lines": [
+    "nominee2Address",
+    "nominee2Address2",
+    "nominee2Address3"
+   ]
   },
   {
    "key": "nominee2Address",
@@ -1808,7 +1828,12 @@
    ],
    "y": 124.16040000000001,
    "h": 15.120000000000005,
-   "cont": true
+   "cont": true,
+   "lines": [
+    "nominee2Address",
+    "nominee2Address2",
+    "nominee2Address3"
+   ]
   },
   {
    "key": "nominee2Address",
@@ -1958,7 +1983,12 @@
    ],
    "y": 109.40016,
    "h": 15.120000000000005,
-   "cont": true
+   "cont": true,
+   "lines": [
+    "nominee2Address",
+    "nominee2Address2",
+    "nominee2Address3"
+   ]
   },
   {
    "key": "nominee2Postcode",

@@ -127,6 +127,8 @@ function orderedFields() {
   for (const row of rows) {
     row.items.sort((a, b) => leftOf(a) - leftOf(b));
     for (const f of row.items) {
+      // an address block asks for each of its lines
+      if (f.lines) { for (const k of f.lines) addWithSources(k, f.page); continue; }
       if (f.item) {
         const prior = out.find(o => o.key === f.key);
         if (prior) { for (const o of f.item.options || []) if (!prior.options.includes(o)) prior.options.push(o); continue; }

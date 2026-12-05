@@ -126,7 +126,7 @@ export async function buildLayout(form, fix = {}) {
     } else cells = ids.flatMap(i => geo.rows[i].cells).sort((a, b) => a.x - b.x);
     cells = cells.slice(r.from || 0, r.n ? (r.from || 0) + r.n : undefined);
     layout.push({ key: r.key, page: r.page, type: 'comb', cells, y: row.y, h: row.h, ...(r.size ? { size: r.size } : {}),
-      ...(r.ifDiff ? { ifDiff: r.ifDiff } : {}), ...(r.cont ? { cont: true } : {}), ...(r.right ? { right: true } : {}), ...(r.skipIf ? { skipIf: r.skipIf } : {}) });
+      ...(r.ifDiff ? { ifDiff: r.ifDiff } : {}), ...(r.cont ? { cont: true } : {}), ...(r.lines ? { lines: r.lines } : {}), ...(r.right ? { right: true } : {}), ...(r.skipIf ? { skipIf: r.skipIf } : {}) });
   }
   for (const l of [...(fix.lines || []), ...(fix.lines2 || [])]) {
     const geo = await pageGeo(form, pdf, l.page);

@@ -87,6 +87,21 @@ export function combChars(value, n) {
   return v.slice(0, n).split('');
 }
 
+// Shares address lines over rows of boxes: a line too long for its row carries on to the next one, and anything left
+// over when the rows run out is joined onto the last row.
+export function wrapLines(parts, sizes) {
+  const queue = [...parts];
+  return sizes.map((n, i) => {
+    if (!queue.length) return '';
+    if (i === sizes.length - 1) return queue.splice(0).join(', ');
+    const line = queue.shift();
+    if (line.length <= n) return line;
+    const cut = line.lastIndexOf(' ', n);
+    queue.unshift(line.slice(cut > 0 ? cut : n).trim());
+    return line.slice(0, cut > 0 ? cut : n).trim();
+  });
+}
+
 // Characters for every letter-box field. A field marked `cont` carries on from the previous
 // letter-box field of the same detail (a long name or address flowing onto the next row of boxes).
 export function boxChars(layout, customer, opts) {
@@ -98,6 +113,12 @@ export function boxChars(layout, customer, opts) {
       if (g.type !== 'comb' || g.key !== f.key) continue;
       if (!g.cont) break;
       group.push(g);
+    }
+    // An address block: each address line (1, 2, 3 ...) starts on its own row of boxes.
+    if (f.lines) {
+      const rows = wrapLines(f.lines.map(key => valueFor({ ...f, key }, customer, opts)).filter(Boolean), group.map(g => g.cells.length));
+      group.forEach((g, j) => out.set(g, combChars(rows[j] || '', g.cells.length)));
+      return;
     }
     const n = group.reduce((n, g) => n + g.cells.length, 0);
     let chars = combChars(valueFor(f, customer, opts), n);
