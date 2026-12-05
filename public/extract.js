@@ -434,6 +434,76 @@ function fixLine(line) {
   return `${label}: ${m[2]}`;
 }
 
+// ---- addresses written over several lines ("Address: ..." + following lines, or "Address Line 2: ...") ----
+const ADDR_LABEL = /^((?:[A-Za-z0-9'’]+\s+){0,4}?)(?:address|alamat)(?:\s*\(\s*(?:residential|mailing|correspondence|home)\s*\))?\s*(?:\(?\s*line\s*([123])\s*\)?|\(?\s*([123])\s*\)?(?=\s*[:=]))?(?![A-Za-z])\s*[:=\-]?\s*(.*)$/i;
+const ADDR_PREFIX = /^(?:(?:residential|mailing|correspondence|home|permanent|current|nominee|trustee|penama|policy|owner|owner['’]s|policyowner|policyholder|proposer|customer|[1-4]|of)\s+)*$/i;
+const LINE_LABEL = /^line\s*([23])\s*[:=\-]\s*(.*)$/i;
+const ADDR_STOP = /^(name|nama|nric|i\/?c\b|mobile|tel\b|phone|h\/p|email|e-mail|relationship|hubungan|share|percentage|nationality|occupation|date of|dob\b|gender|sex\b|policy|postcode|poskod|country|nominee|trustee|penama|address|alamat|line\s*\d|office tel|residence tel|agent|witness|signature)/i;
+const SAME_AS = /^(address\s*)?\(?\s*(same\s+(as|with)|sama\s+dengan)\b/i;
+
+// Reads the address starting at lines[i]; returns how many lines it used (0 = not an address block).
+function readAddress(lines, i, section, set) {
+  let m = lines[i].match(ADDR_LABEL), num, rest, prefix = '';
+  if (m && ADDR_PREFIX.test(m[1])) { prefix = m[1]; num = m[2] || m[3]; rest = m[4]; }
+  else if ((m = lines[i].match(LINE_LABEL))) { num = m[1]; rest = m[2]; }
+  else return 0;
+  const role = roleOf(prefix);
+  const sec = role ? { role, n: +((prefix.match(/[1-4]/) || [])[0] || (section && section.role === role ? section.n : 1)) } : section;
+  if (sec && (sec.role === 'agent' || sec.role === 'la')) return 0;
+  const p = sec && (sec.role === 'nominee' || sec.role === 'trustee') ? `${sec.role}${sec.n}` : '';
+  const key = part => (p ? p + part : ({ Address: 'address1', Address2: 'address2', Address3: 'address3', Postcode: 'postcode', Town: 'town', State: 'state', Country: 'country' })[part]);
+  const put = (part, v) => { if (v && !(p && part === 'State')) set(key(part), v); };
+  const clean = s => s.replace(/^[\s,;:]+|[\s,;]+$/g, '');
+  rest = clean(rest);
+  // "same as life assured": for a nominee / trustee it is kept as a request to copy the customer's address
+  const same = SAME_AS.test(rest) ? 1 : (!rest && SAME_AS.test(lines[i + 1] || '') ? 2 : 0);
+  if (same) { if (!p) return 0; put('Address', clean(lines[i + same - 1].replace(/^[^(:=\-]*[:=\-]/, '')).replace(/^.*?(?=\(?\s*(same|sama))/i, '')); return same; }
+  if (num) { // one numbered line
+    const part = num === '1' ? 'Address' : 'Address' + num;
+    if (rest) { put(part, rest); return 1; }
+    const next = lines[i + 1];
+    if (next && !/[:=]/.test(next) && !ADDR_STOP.test(next)) { put(part, clean(next)); return 2; }
+    return 0;
+  }
+  const parts = rest ? [rest] : [];
+  let j = i + 1;
+  const done = s => /\b\d{5}\s+[A-Za-z]/.test(s);
+  while (j < lines.length && parts.length < 6 && !(parts.length && done(parts.at(-1)))) {
+    const l = lines[j];
+    if (/[:=@]/.test(l) || ADDR_STOP.test(l) || nric(l) || /^\+?6?01\d[\d\s-]{6,}/.test(l) || SAME_AS.test(l)) break;
+    parts.push(clean(l)); j++;
+  }
+  if (!parts.length) return 0;
+  // a state / country written on its own line after the postcode line
+  const tail = s => s && (/^malaysia\.?$/i.test(s) || (STATE_RE.test(s) && !s.replace(STATE_RE, '').replace(/[\s,]/g, '')));
+  let state = '', country = '';
+  while (j < lines.length && parts.length && done(parts.at(-1)) && tail(clean(lines[j]))) { const t = clean(lines[j++]); if (/^malaysia/i.test(t)) country = 'Malaysia'; else state = t; }
+  while (parts.length > 1 && tail(parts.at(-1))) { const t = parts.pop(); if (/^malaysia/i.test(t)) country = 'Malaysia'; else state = t; }
+  let street = parts, postcode = '', town = '';
+  const k = parts.findIndex(done);
+  if (k >= 0) {
+    const pm = parts[k].match(/\b(\d{5})\s+([A-Za-z].*)$/);
+    postcode = pm[1];
+    const bits = pm[2].split(',').map(clean).filter(Boolean);
+    if (/^malaysia\.?$/i.test(bits.at(-1) || '')) { bits.pop(); country = 'Malaysia'; }
+    town = bits.shift() || '';
+    if (bits.length) state = bits.join(', ');
+    else { const st = town.match(STATE_RE); if (st) { state = state || st[1]; town = clean(town.replace(STATE_RE, '')) || town; } }
+    street = [...parts.slice(0, k), clean(parts[k].slice(0, pm.index))].filter(Boolean);
+  }
+  // Lines the user wrote as separate lines stay as they are; one long line (or more than three) is shared out.
+  let rows = street;
+  if (street.length === 1 || street.length > 3 || street.some(s => s.length > 45)) {
+    const sp = splitAddress(street.join(', '));
+    rows = [sp.address1, sp.address2, sp.address3].filter(Boolean);
+    if (!state && sp.state) state = sp.state;
+  }
+  ['Address', 'Address2', 'Address3'].forEach((part, n) => put(part, rows[n]));
+  put('Postcode', postcode); put('Town', town); put('State', state);
+  put('Country', country || (postcode ? 'Malaysia' : ''));
+  return j - i;
+}
+
 export function parseDetails(text) {
   const out = {};
   const set = (key, raw) => {
@@ -522,7 +592,11 @@ export function parseDetails(text) {
   // A heading line ("NOMINEE DETAILS", "Particulars of Trustee 2") starts a section about that person.
   let section = null, firstOther = lines.length;
   const counts = {};
+  let skipTo = 0;
   lines.forEach((line, i) => {
+    if (i < skipTo) return;
+    const used = readAddress(lines, i, section, (k, v) => { if (!(k in out)) out[k] = v; });
+    if (used) { skipTo = i + used; return; }
     // "Nominee(s) Mother / NAME / Father / NAME" (policy summary)
     const nm = line.match(/^nominee\(?s\)?\s*[:\-]?\s*(.+\/.+)$/i);
     if (nm) {

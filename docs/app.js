@@ -220,6 +220,11 @@ $('#upper').onchange = redraw;
 // ---------- fill from pasted text or an uploaded picture / PDF ----------
 function applyDetails(text, source) {
   const found = parseDetails(text);
+  // A form with only two address lines gets the third line added to the second, so nothing is lost.
+  for (const k of Object.keys(found).filter(k => /(^a|A)ddress3$/.test(k))) {
+    const two = k.replace(/3$/, '2');
+    if (state.form && !state.used.has(k) && state.used.has(two)) { found[two] = [found[two], found[k]].filter(Boolean).join(', '); delete found[k]; }
+  }
   // With a form open, take only the details that form asks for.
   const all = Object.keys(found);
   const keys = (state.form ? all.filter(k => state.used.has(k)) : all).filter(k => !/SameAddress$/.test(k));
