@@ -357,7 +357,7 @@ const roleOf = s => (ROLES.find(([re]) => re.test(s)) || [])[1] || null;
 const ROLE_WORDS = /\b(nominee|penama|beneficiar(y|ies)|trustee|pemegang amanah|life (to be )?assured|insured person|policy ?owner|proposer|patient|customer|applicant|claimant|agent|witness)('?s)?\b|\b(of|for|the|details?|particulars|maklumat|butiran)\b|\(?\s*[1-4](st|nd|rd|th)?\s*\)?|#/gi;
 const PERSON_PART = { ownerName: 'Name', ownerNric: 'Nric', ownerDob: 'Dob', ownerGender: 'Gender', relationship: 'Relationship',
   mobile: 'Mobile', address1: 'Address', postcode: 'Postcode', town: 'Town', share: 'Share', ownerNationality: 'Nationality' };
-const ANY_SECTION = new Set(['policyNo', 'proposalNo', 'planName']);
+const ANY_SECTION = new Set(['policyNo', 'proposalNo', 'planName', 'oldSignature']);
 
 // Customer-detail key for a plain label ("Name", "NRIC No.", "P/N"), before taking the section into account.
 function baseKey(label) {

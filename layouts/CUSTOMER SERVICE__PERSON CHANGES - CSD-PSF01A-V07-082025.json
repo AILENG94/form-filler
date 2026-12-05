@@ -1,6 +1,6 @@
 {
  "form": "CUSTOMER SERVICE/PERSON CHANGES - CSD-PSF01A-V07-082025.pdf",
- "saved": "2026-12-05T00:48:23.173Z",
+ "saved": "2026-12-05T01:15:10.367Z",
  "fields": [
   {
    "key": "policyNo",
@@ -1191,6 +1191,15 @@
    "size": 9
   },
   {
+   "type": "text",
+   "size": 10,
+   "w": 218,
+   "page": 2,
+   "key": "oldSignature",
+   "x": 68,
+   "y": 645
+  },
+  {
    "extra": true,
    "type": "text",
    "page": 2,
@@ -1217,20 +1226,6 @@
     "kind": "text"
    },
    "key": "q_b_ii_sst_registration_no_row_1"
-  },
-  {
-   "extra": true,
-   "type": "text",
-   "page": 2,
-   "x": 64.5,
-   "y": 644.75,
-   "w": 225,
-   "size": 8.5,
-   "item": {
-    "label": "C. Change of Signature – Old Signature (row 1)",
-    "kind": "text"
-   },
-   "key": "q_c_change_of_signature_old_signat_7myuiq"
   },
   {
    "extra": true,

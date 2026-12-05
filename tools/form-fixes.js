@@ -534,9 +534,9 @@ const fixes = {
       { top: 220.3, bottom: 196.5, label: 'B(i). New Title' }, { top: 196.5, bottom: 174.2, label: 'B(i). New Country of Birth' },
       { top: 174.2, bottom: 151.3, label: 'B(i). New Nationality' }] }],
     // B(ii): TIN and SST numbers
-    // B(ii): TIN and SST numbers. C: a text box inside the "Old Signature" box.
+    // B(ii): TIN and SST numbers. (C: the "Old Signature" text is added at the end of this file.)
     tables: [{ page: 2, name: 'B(ii)', cols: [61, 293, 525], heads: ['Tax Identification No. (TIN)', 'SST Registration No.'], rows: [749.5, 698.2] },
-      { page: 2, name: 'C. Change of Signature', cols: [61.5, 292.5], heads: ['Old Signature'], rows: [674, 621.5] }],
+    ],
   },
   'TAX RESIDENCY - CSD-PSF43': {
     finder: false,
@@ -932,5 +932,8 @@ for (const n of [1, 2]) {
     { page: 1, x: 396.9, y: 708.9, size: 7, key: 'hasChildren', when: 'No' }, { page: 1, x: 436.9, y: 708.9, size: 7, key: 'hasChildren', when: 'Yes' }];
   fix.rows = [...(fix.rows || []), { page: 1, row: 15, key: 'childrenCount', right: true }];
 }
+
+// Person Changes, C: a note typed inside the "Old Signature" box (e.g. VESTING); also read from "Old Signature: ..." text.
+fixes['PERSON CHANGES - CSD-PSF01A'].text = [...(fixes['PERSON CHANGES - CSD-PSF01A'].text || []), { page: 2, key: 'oldSignature', x: 68, y: 645, w: 218, size: 10 }];
 
 export default fixes;
