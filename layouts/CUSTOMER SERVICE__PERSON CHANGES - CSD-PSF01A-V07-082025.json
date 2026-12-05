@@ -1,6 +1,6 @@
 {
  "form": "CUSTOMER SERVICE/PERSON CHANGES - CSD-PSF01A-V07-082025.pdf",
- "saved": "2026-12-05T01:15:10.367Z",
+ "saved": "2026-12-05T01:16:07.286Z",
  "fields": [
   {
    "key": "policyNo",
@@ -1188,6 +1188,15 @@
    "x": 151.79999999999998,
    "y": 718.9603999999999,
    "w": 399.28,
+   "size": 9
+  },
+  {
+   "key": "telCountry",
+   "page": 1,
+   "type": "text",
+   "x": 142.79999999999998,
+   "y": 406.1204,
+   "w": 183.16,
    "size": 9
   },
   {
@@ -2637,20 +2646,6 @@
     "kind": "text"
    },
    "key": "q_b_i_new_nationality_nominee_trus_18rf5v5"
-  },
-  {
-   "extra": true,
-   "type": "text",
-   "page": 1,
-   "x": 142.79999999999998,
-   "y": 406.1204,
-   "w": 183.16,
-   "size": 9,
-   "item": {
-    "label": "A. House / H/P Tel No. – name of country",
-    "kind": "text"
-   },
-   "key": "q_a_house_h_p_tel_no_name_of_country"
   },
   {
    "extra": true,

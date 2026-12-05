@@ -526,6 +526,8 @@ function readFamily(text, out) {
     else if ((m = l.match(/^(?:religion|agama)\s*[:=\-]?\s*(islam|muslim|buddh\w*|hindu\w*|christ\w*|kristian|catholic|sikh|tao\w*|none)\b/i))) out.muslim ??= /^(islam|muslim)$/i.test(m[1]) ? 'Yes' : 'No';
     const count = l.match(/(?:\bno\.?|\bnumber|\bbil(?:angan)?)\s*(?:of\s*)?(?:children|child|anak)(?:\s*is)?\s*\??\s*[:=\-]?\s*(\d{1,2})\b/i);
     if (count) out.childrenCount ??= count[1];
+    const tel = !/office|pejabat/i.test(l) && l.match(/^(?:a\.\s*)?(?:(?:house|h\/p|tel)[^:=]*?)?(?:\(?\s*(?:state )?name of country|tel(?:ephone)? country)\s*\)?\s*[:=\-]?\s*([A-Za-z][A-Za-z ]{2,30})$/i);
+    if (tel) out.telCountry ??= tel[1].trim();
     if ((m = l.match(/^(?:do you have (?:any )?)?(?:children|child|anak)\s*\??\s*[:=\-]?\s*(yes|no(?!\.? of)|ya|tidak|none|nil|\d{1,2})\b(.*)$/i))) {
       const n = /^\d/.test(m[1]) ? m[1] : (m[2].match(/\b(\d{1,2})\b/) || [])[1];
       if (n) out.childrenCount ??= n;
@@ -638,6 +640,7 @@ export function parseDetails(text) {
       });
       return;
     }
+    if (/name of country/i.test(line)) return; // the telephone's country (read above), not a person's name
     const role = roleOf(line);
     const isHeading = role && line.length < 70 && !/[:=]\s*\S/.test(line) && !NRIC_RE.test(line);
     if (isHeading) {

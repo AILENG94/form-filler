@@ -46,6 +46,8 @@ export function resolveValue(key, customer, opts = {}) {
   // A number of children answers "Do you have any children?"; with "No" the number boxes stay empty.
   if (key === 'hasChildren' && !v && String(customer.childrenCount || '').trim()) v = +customer.childrenCount > 0 ? 'Yes' : 'No';
   if (key === 'childrenCount' && (customer.hasChildren === 'No' || +v === 0)) v = '';
+  // The country of the telephone number is Malaysia unless something else was entered (or the box was cleared).
+  if (key === 'telCountry' && customer.telCountry == null) v = 'Malaysia';
   if (key === 'laAge') {
     const m = String(customer.laDob || customer.ownerDob || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     if (m) {

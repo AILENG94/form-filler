@@ -523,7 +523,7 @@ const fixes = {
         .map((t, i) => ({ page: 1, row: 28 + i, label: `B(i). Change of ${t}`, when: 'Yes' })),
     ],
     extraItems: [
-      { page: 1, line: 51, label: 'A. House / H/P Tel No. – name of country' }, { page: 1, line: 56, label: 'A. Office Tel No. – name of country' },
+      { page: 1, line: 56, label: 'A. Office Tel No. – name of country' },
       ...[24, 25, 26, 27].map((line, i) => ({ page: 2, line, label: `D. Others (line ${i + 1})` })),
       { page: 4, line: 6, label: 'H. Dated at' },
     ],
@@ -935,5 +935,8 @@ for (const n of [1, 2]) {
 
 // Person Changes, C: a note typed inside the "Old Signature" box (e.g. VESTING); also read from "Old Signature: ..." text.
 fixes['PERSON CHANGES - CSD-PSF01A'].text = [...(fixes['PERSON CHANGES - CSD-PSF01A'].text || []), { page: 2, key: 'oldSignature', x: 68, y: 645, w: 218, size: 10 }];
+
+// Person Changes, A: "House or H/P Tel No. (State Name of Country)" - Malaysia for a +60 number.
+fixes['PERSON CHANGES - CSD-PSF01A'].lines.push({ page: 1, line: 51, key: 'telCountry' });
 
 export default fixes;

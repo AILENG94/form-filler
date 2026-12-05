@@ -170,6 +170,8 @@ function inputFor(o) {
 function renderFields() {
   const list = orderedFields();
   state.used = new Set(list.map(o => o.key));
+  // "State name of country" beside the telephone number: filled in as Malaysia, and can be changed.
+  if (state.used.has('telCountry')) state.customer.telCountry ??= 'Malaysia';
   const box = $('#fields');
   if (!list.length) { box.innerHTML = '<div class="empty"><p>This form has nothing for you to fill in.</p></div>'; return; }
   let page = 0;

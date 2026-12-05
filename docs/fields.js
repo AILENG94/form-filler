@@ -64,6 +64,7 @@ export const FIELDS = [
   { key: 'hasChildren', label: 'Do you have any children?', group: 'owner', options: ['', 'Yes', 'No'] },
   { key: 'childrenCount', label: 'Number of children', group: 'owner' },
   { key: 'oldSignature', label: 'Old Signature (text in the box)', group: 'owner', match: ['old signature( box)?', 'tandatangan lama'] },
+  { key: 'telCountry', label: 'House / H/P Tel No. - name of country', group: 'contact' },
   { key: 'ownerNationality', label: 'Nationality', group: 'owner', placeholder: 'Malaysian', match: ['nationality', 'citizenship'] },
   { key: 'ownerOccupation', label: 'Occupation', group: 'owner', match: ['occupation', 'occupation/job title', 'exact duties', 'job title'] },
   { key: 'ownerEmployer', label: 'Employer / Business Name', group: 'owner', match: ['name of employer', 'employer(\'?s)? name', 'employer'] },
