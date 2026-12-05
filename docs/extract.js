@@ -441,11 +441,22 @@ const LINE_LABEL = /^line\s*([23])\s*[:=\-]\s*(.*)$/i;
 const ADDR_STOP = /^(name|nama|nric|i\/?c\b|mobile|tel\b|phone|h\/p|email|e-mail|relationship|hubungan|share|percentage|nationality|occupation|date of|dob\b|gender|sex\b|policy|postcode|poskod|country|nominee|trustee|penama|address|alamat|line\s*\d|office tel|residence tel|agent|witness|signature)/i;
 const SAME_AS = /^(address\s*)?\(?\s*(same\s+(as|with)|sama\s+dengan)\b/i;
 
+// An unlabelled address: begins like a house address and reaches a "postcode town" within a few lines.
+const HOUSE = /^(no\.?\s*\d|lot\s*\d|blok\s|block\s|unit\s|\d{1,4}[A-Za-z]?\s*[,\/]|\d{1,3}[A-Za-z]?-\d{1,3}|[A-Z]-\d{1,3}-)/i;
+function bareAddress(lines, i) {
+  const ok = l => !!l && !/[:=@]/.test(l) && !ADDR_STOP.test(l) && !nric(l) && !/^\+?6?01\d[\s-]?\d{3}/.test(l) && !/^\d{1,2}[\/.]\d{1,2}[\/.]\d{4}/.test(l);
+  if (!HOUSE.test(lines[i]) || !ok(lines[i])) return false;
+  if (i > 0 && /(address|alamat)\s*[:\-]?\s*$/i.test(lines[i - 1])) return false;
+  for (let j = i; j < lines.length && j <= i + 4 && ok(lines[j]); j++) if (/\b\d{5}\s+[A-Za-z]/.test(lines[j])) return true;
+  return false;
+}
+
 // Reads the address starting at lines[i]; returns how many lines it used (0 = not an address block).
 function readAddress(lines, i, section, set) {
-  let m = lines[i].match(ADDR_LABEL), num, rest, prefix = '';
+  let m = lines[i].match(ADDR_LABEL), num, rest, prefix = '', bare = false;
   if (m && ADDR_PREFIX.test(m[1])) { prefix = m[1]; num = m[2] || m[3]; rest = m[4]; }
   else if ((m = lines[i].match(LINE_LABEL))) { num = m[1]; rest = m[2]; }
+  else if (bareAddress(lines, i)) { rest = lines[i]; bare = true; } // an address typed on its own, without "Address:"
   else return 0;
   const role = roleOf(prefix);
   const sec = role ? { role, n: +((prefix.match(/[1-4]/) || [])[0] || (section && section.role === role ? section.n : 1)) } : section;
@@ -453,7 +464,7 @@ function readAddress(lines, i, section, set) {
   const p = sec && (sec.role === 'nominee' || sec.role === 'trustee') ? `${sec.role}${sec.n}` : '';
   const key = part => (p ? p + part : ({ Address: 'address1', Address2: 'address2', Address3: 'address3', Postcode: 'postcode', Town: 'town', State: 'state', Country: 'country' })[part]);
   const put = (part, v) => { if (v && !(p && part === 'State')) set(key(part), v); };
-  const clean = s => s.replace(/^[\s,;:]+|[\s,;]+$/g, '');
+  const clean = s => s.replace(/^[\s,;:]+|[\s,;.]+$/g, '');
   rest = clean(rest);
   // "same as life assured": for a nominee / trustee it is kept as a request to copy the customer's address
   const same = SAME_AS.test(rest) ? 1 : (!rest && SAME_AS.test(lines[i + 1] || '') ? 2 : 0);
@@ -493,7 +504,7 @@ function readAddress(lines, i, section, set) {
   }
   // Lines the user wrote as separate lines stay as they are; one long line (or more than three) is shared out.
   let rows = street;
-  if (street.length === 1 || street.length > 3 || street.some(s => s.length > 45)) {
+  if (street.length === 1 || street.length > 3 || street.some(s => s.length > 35)) {
     const sp = splitAddress(street.join(', '));
     rows = [sp.address1, sp.address2, sp.address3].filter(Boolean);
     if (!state && sp.state) state = sp.state;

@@ -2,9 +2,10 @@
 
 // "76, TAMAN PULASAN, JALAN ALOR MENGKUDU, 05400 ALOR SETAR" -> up to 3 address lines + postcode + town (+ state)
 const STATES = /\b(JOHOR|KEDAH|KELANTAN|MELAKA|NEGERI SEMBILAN|PAHANG|PERAK|PERLIS|PULAU PINANG|PENANG|SABAH|SARAWAK|SELANGOR|TERENGGANU|KUALA LUMPUR|LABUAN|PUTRAJAYA)\b/i;
+const ONLY_STATE = /^(?:W\.?P\.?\s*|WILAYAH PERSEKUTUAN\s+)?(JOHOR|KEDAH|KELANTAN|MELAKA|NEGERI SEMBILAN|PAHANG|PERAK|PERLIS|PULAU PINANG|PENANG|SABAH|SARAWAK|SELANGOR|TERENGGANU|KUALA LUMPUR|LABUAN|PUTRAJAYA)\.?$/i;
 export function splitAddress(raw) {
   const out = { address1: '', address2: '', address3: '', postcode: '', town: '', state: '' };
-  let s = String(raw || '').replace(/\s+/g, ' ').trim();
+  let s = String(raw || '').replace(/\s+/g, ' ').trim().replace(/[\s.,;]+$/, '');
   if (!s) return out;
   const m = s.match(/(\d{5})\s+([^,]*?)\s*(?:,\s*(.*))?$/);
   if (m) {
@@ -14,7 +15,7 @@ export function splitAddress(raw) {
   }
   let parts = s.split(/\s*,\s*/).filter(Boolean);
   // a trailing state before the postcode ("..., PULAU PINANG, 11950 ...") is the state, not part of the street
-  if (!out.state && parts.length && STATES.test(parts.at(-1)) && parts.at(-1).split(' ').length <= 3) out.state = parts.pop();
+  if (!out.state && parts.length && ONLY_STATE.test(parts.at(-1))) out.state = parts.pop();
   const lines = [''];
   for (const part of parts) {
     const cur = lines.at(-1);
