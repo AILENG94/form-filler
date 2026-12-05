@@ -517,6 +517,15 @@ function readAddress(lines, i, section, set) {
 
 // "Are you a Muslim?" / "Religion: Islam" / "Do you have any children? Yes, 2" in any of the usual ways of writing it.
 function readFamily(text, out) {
+  // "Old signature: VESTING" is typed beside any other details, including above or below a policy enquiry / summary.
+  const all = String(text).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  all.forEach((l, i) => {
+    const m = l.match(/^[\s•·*>\-]*(?:old signature(?: box)?|tandatangan lama)\s*(?:[:=\-]\s*(.*)|\s+(.*))?$/i);
+    if (!m) return;
+    let v = (m[1] ?? m[2] ?? '').trim();
+    if (!v && all[i + 1] && !/[:=]/.test(all[i + 1])) v = all[i + 1];
+    if (v && v.length <= 40 && !/tandatangan|new signature|policy|proposer/i.test(v)) out.oldSignature ??= v;
+  });
   for (const raw of String(text).split(/\r?\n/)) {
     const l = raw.replace(/^[\s•·*>\-]+/, '').replace(/^\d\s*[).]\s*/, '').replace(/\s+/g, ' ').trim();
     const yes = w => (/^(yes|ya|y)$/i.test(w) ? 'Yes' : 'No');
