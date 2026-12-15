@@ -113,9 +113,10 @@ function orderedFields() {
   const add = (key, page, f) => {
     if (seen.has(key)) return;
     const def = FIELD_BY_KEY[key];
+    if (!(f && f.item) && !def) return; // a tick that only follows another box's answer asks nothing itself
     seen.add(key);
     if (f && f.item) { out.push({ key, page, item: f.item, options: [...(f.item.options || [])] }); return; }
-    if (def) out.push({ key, page, def });
+    out.push({ key, page, def });
   };
   const addWithSources = (key, page) => {
     const def = FIELD_BY_KEY[key];
