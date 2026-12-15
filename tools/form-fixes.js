@@ -122,10 +122,10 @@ const relationTicks = (page, key, y, xs = [122.8, 172.3, 211.2, 248.4, 299.3, 34
 const ROWS_T = [[631.4, 608.0], [608.0, 587.0], [587.0, 564.4], [564.4, 541.6], [541.6, 518.4], [518.4, 495.9], [495.9, 474.0], [474.0, 452.0], [452.0, 411.3], [411.3, 370.0]];
 const TICK_Y = [618, 597, 575, 552, 529, 505, 483, 462, 438, 398];
 function fundTable(page, prefix, left, right, rows = ROWS_T, geo = { l: [181.3, 243.4, 299.0], r: [442.4, 504.8, 567.8], tl: 29.5, tr: 303.5 }, tickY = TICK_Y) {
-  const mk = (list, cols) => ({ page, cols, heads: ['Amount (RM)', 'Units'], size: 8.5,
+  const mk = (list, cols) => ({ page, cols, heads: ['Amount (RM)', 'Units'], merge: 'RM / Units', size: 8.5,
     rows: list.map((name, i) => ({ top: rows[i][0], bottom: rows[i][1], label: `${prefix}${name}` })) });
-  const ticks = (list, x) => list.flatMap((name, i) => ['Amount (RM)', 'Units'].map(h => ({
-    page, x, y: tickY[i] - 0.5, size: 8.5, key: itemKey(`${prefix}${name} – ${h}`), when: '*' })));
+  const ticks = (list, x) => list.map((name, i) => ({
+    page, x, y: tickY[i] - 0.5, size: 8.5, key: itemKey(`${prefix}${name} – RM / Units`), when: '*' }));
   return { grids: [mk(left, geo.l), mk(right, geo.r)], ticks: [...ticks(left, geo.tl), ...ticks(right, geo.tr)] };
 }
 const FUNDS_L = ['F01 Lion Balanced Fund (L)', 'F02 Lion Growth Fund* (L)', 'F03 Dana Restu* (L)', 'F04 Lion Fixed Income Fund (L)', 'F05 Lion Progressive Fund (L)',

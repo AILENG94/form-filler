@@ -1,6 +1,6 @@
 {
  "form": "CUSTOMER SERVICE/DISCHARGE VOUCHER (TRAD) - CSD-PSF48-V04-092026_14SEPT.pdf",
- "saved": "2026-12-05T00:48:21.415Z",
+ "saved": "2026-12-15T14:49:42.605Z",
  "fields": [
   {
    "key": "policyNo",
@@ -326,16 +326,7 @@
    "page": 2,
    "x": 29.5,
    "y": 617.5,
-   "key": "q_b_f01_lion_balanced_fund_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 617.5,
-   "key": "q_b_f01_lion_balanced_fund_l_units",
+   "key": "q_b_f01_lion_balanced_fund_l_rm_units",
    "when": "*"
   },
   {
@@ -344,16 +335,7 @@
    "page": 2,
    "x": 29.5,
    "y": 596.5,
-   "key": "q_b_f02_lion_growth_fund_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 596.5,
-   "key": "q_b_f02_lion_growth_fund_l_units",
+   "key": "q_b_f02_lion_growth_fund_l_rm_units",
    "when": "*"
   },
   {
@@ -362,16 +344,7 @@
    "page": 2,
    "x": 29.5,
    "y": 574.5,
-   "key": "q_b_f03_dana_restu_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 574.5,
-   "key": "q_b_f03_dana_restu_l_units",
+   "key": "q_b_f03_dana_restu_l_rm_units",
    "when": "*"
   },
   {
@@ -380,16 +353,7 @@
    "page": 2,
    "x": 29.5,
    "y": 551.5,
-   "key": "q_b_f04_lion_fixed_income_fund_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 551.5,
-   "key": "q_b_f04_lion_fixed_income_fund_l_units",
+   "key": "q_b_f04_lion_fixed_income_fund_l_rm_units",
    "when": "*"
   },
   {
@@ -398,16 +362,7 @@
    "page": 2,
    "x": 29.5,
    "y": 528.5,
-   "key": "q_b_f05_lion_progressive_fund_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 528.5,
-   "key": "q_b_f05_lion_progressive_fund_l_units",
+   "key": "q_b_f05_lion_progressive_fund_l_rm_units",
    "when": "*"
   },
   {
@@ -416,16 +371,7 @@
    "page": 2,
    "x": 29.5,
    "y": 504.5,
-   "key": "q_b_f06_dana_sejati_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 504.5,
-   "key": "q_b_f06_dana_sejati_l_units",
+   "key": "q_b_f06_dana_sejati_l_rm_units",
    "when": "*"
   },
   {
@@ -434,16 +380,7 @@
    "page": 2,
    "x": 29.5,
    "y": 482.5,
-   "key": "q_b_f09_lion_strategic_fund_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 482.5,
-   "key": "q_b_f09_lion_strategic_fund_l_units",
+   "key": "q_b_f09_lion_strategic_fund_l_rm_units",
    "when": "*"
   },
   {
@@ -452,16 +389,7 @@
    "page": 2,
    "x": 29.5,
    "y": 461.5,
-   "key": "q_b_f21_lion_advanced_strategic_fu_tyb2wk",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 461.5,
-   "key": "q_b_f21_lion_advanced_strategic_fu_1axty0l",
+   "key": "q_b_f21_lion_advanced_strategic_fu_5ab843",
    "when": "*"
   },
   {
@@ -470,16 +398,7 @@
    "page": 2,
    "x": 29.5,
    "y": 437.5,
-   "key": "q_b_f27_lion_equity_global_sustain_4c1h7x",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 437.5,
-   "key": "q_b_f27_lion_equity_global_sustain_10jakha",
+   "key": "q_b_f27_lion_equity_global_sustain_vyet2y",
    "when": "*"
   },
   {
@@ -488,16 +407,7 @@
    "page": 2,
    "x": 29.5,
    "y": 397.5,
-   "key": "q_b_f29_lion_dividend_fund_rm_unhe_93a7sc",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 29.5,
-   "y": 397.5,
-   "key": "q_b_f29_lion_dividend_fund_rm_unhe_1vau19p",
+   "key": "q_b_f29_lion_dividend_fund_rm_unhe_mxzgwr",
    "when": "*"
   },
   {
@@ -506,16 +416,7 @@
    "page": 2,
    "x": 303.5,
    "y": 617.5,
-   "key": "q_b_f10_lion_us_i_fund_f_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 617.5,
-   "key": "q_b_f10_lion_us_i_fund_f_units",
+   "key": "q_b_f10_lion_us_i_fund_f_rm_units",
    "when": "*"
   },
   {
@@ -524,16 +425,7 @@
    "page": 2,
    "x": 303.5,
    "y": 596.5,
-   "key": "q_b_f11_lion_uk_i_fund_f_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 596.5,
-   "key": "q_b_f11_lion_uk_i_fund_f_units",
+   "key": "q_b_f11_lion_uk_i_fund_f_rm_units",
    "when": "*"
   },
   {
@@ -542,16 +434,7 @@
    "page": 2,
    "x": 303.5,
    "y": 574.5,
-   "key": "q_b_f12_lion_au_i_fund_f_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 574.5,
-   "key": "q_b_f12_lion_au_i_fund_f_units",
+   "key": "q_b_f12_lion_au_i_fund_f_rm_units",
    "when": "*"
   },
   {
@@ -560,16 +443,7 @@
    "page": 2,
    "x": 303.5,
    "y": 551.5,
-   "key": "q_b_f16_lion_asia_pac_fund_f_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 551.5,
-   "key": "q_b_f16_lion_asia_pac_fund_f_units",
+   "key": "q_b_f16_lion_asia_pac_fund_f_rm_units",
    "when": "*"
   },
   {
@@ -578,16 +452,7 @@
    "page": 2,
    "x": 303.5,
    "y": 528.5,
-   "key": "q_b_f17_lion_enhanced_equity_fund__32eqm0",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 528.5,
-   "key": "q_b_f17_lion_enhanced_equity_fund_l_units",
+   "key": "q_b_f17_lion_enhanced_equity_fund__12segsv",
    "when": "*"
   },
   {
@@ -596,16 +461,7 @@
    "page": 2,
    "x": 303.5,
    "y": 504.5,
-   "key": "q_b_f18_dana_gemilang_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 504.5,
-   "key": "q_b_f18_dana_gemilang_l_units",
+   "key": "q_b_f18_dana_gemilang_l_rm_units",
    "when": "*"
   },
   {
@@ -614,16 +470,7 @@
    "page": 2,
    "x": 303.5,
    "y": 482.5,
-   "key": "q_b_f22_lion_small_mid_cap_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 482.5,
-   "key": "q_b_f22_lion_small_mid_cap_l_units",
+   "key": "q_b_f22_lion_small_mid_cap_l_rm_units",
    "when": "*"
   },
   {
@@ -632,16 +479,7 @@
    "page": 2,
    "x": 303.5,
    "y": 461.5,
-   "key": "q_b_f26_lion_asean_fund_l_amount_rm",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 461.5,
-   "key": "q_b_f26_lion_asean_fund_l_units",
+   "key": "q_b_f26_lion_asean_fund_l_rm_units",
    "when": "*"
   },
   {
@@ -650,16 +488,7 @@
    "page": 2,
    "x": 303.5,
    "y": 437.5,
-   "key": "q_b_f28_lion_physical_gold_fund_f__1y8h478",
-   "when": "*"
-  },
-  {
-   "type": "check",
-   "size": 8.5,
-   "page": 2,
-   "x": 303.5,
-   "y": 437.5,
-   "key": "q_b_f28_lion_physical_gold_fund_f_units",
+   "key": "q_b_f28_lion_physical_gold_fund_f_rm_units",
    "when": "*"
   },
   {
@@ -897,11 +726,12 @@
    "y": 616.7,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F01 Lion Balanced Fund (L) – Amount (RM)",
+    "label": "B. F01 Lion Balanced Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f01_lion_balanced_fund_l_amount_rm"
+   "key": "q_b_f01_lion_balanced_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -911,11 +741,12 @@
    "y": 616.7,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F01 Lion Balanced Fund (L) – Units",
+    "label": "B. F01 Lion Balanced Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f01_lion_balanced_fund_l_units"
+   "key": "q_b_f01_lion_balanced_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -925,11 +756,12 @@
    "y": 594.5,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F02 Lion Growth Fund* (L) – Amount (RM)",
+    "label": "B. F02 Lion Growth Fund* (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f02_lion_growth_fund_l_amount_rm"
+   "key": "q_b_f02_lion_growth_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -939,11 +771,12 @@
    "y": 594.5,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F02 Lion Growth Fund* (L) – Units",
+    "label": "B. F02 Lion Growth Fund* (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f02_lion_growth_fund_l_units"
+   "key": "q_b_f02_lion_growth_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -953,11 +786,12 @@
    "y": 572.7,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F03 Dana Restu* (L) – Amount (RM)",
+    "label": "B. F03 Dana Restu* (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f03_dana_restu_l_amount_rm"
+   "key": "q_b_f03_dana_restu_l_rm_units"
   },
   {
    "extra": true,
@@ -967,11 +801,12 @@
    "y": 572.7,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F03 Dana Restu* (L) – Units",
+    "label": "B. F03 Dana Restu* (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f03_dana_restu_l_units"
+   "key": "q_b_f03_dana_restu_l_rm_units"
   },
   {
    "extra": true,
@@ -981,11 +816,12 @@
    "y": 550,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F04 Lion Fixed Income Fund (L) – Amount (RM)",
+    "label": "B. F04 Lion Fixed Income Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f04_lion_fixed_income_fund_l_amount_rm"
+   "key": "q_b_f04_lion_fixed_income_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -995,11 +831,12 @@
    "y": 550,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F04 Lion Fixed Income Fund (L) – Units",
+    "label": "B. F04 Lion Fixed Income Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f04_lion_fixed_income_fund_l_units"
+   "key": "q_b_f04_lion_fixed_income_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1009,11 +846,12 @@
    "y": 527,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F05 Lion Progressive Fund (L) – Amount (RM)",
+    "label": "B. F05 Lion Progressive Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f05_lion_progressive_fund_l_amount_rm"
+   "key": "q_b_f05_lion_progressive_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1023,11 +861,12 @@
    "y": 527,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F05 Lion Progressive Fund (L) – Units",
+    "label": "B. F05 Lion Progressive Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f05_lion_progressive_fund_l_units"
+   "key": "q_b_f05_lion_progressive_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1037,11 +876,12 @@
    "y": 504.15,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F06 Dana Sejati (L) – Amount (RM)",
+    "label": "B. F06 Dana Sejati (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f06_dana_sejati_l_amount_rm"
+   "key": "q_b_f06_dana_sejati_l_rm_units"
   },
   {
    "extra": true,
@@ -1051,11 +891,12 @@
    "y": 504.15,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F06 Dana Sejati (L) – Units",
+    "label": "B. F06 Dana Sejati (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f06_dana_sejati_l_units"
+   "key": "q_b_f06_dana_sejati_l_rm_units"
   },
   {
    "extra": true,
@@ -1065,11 +906,12 @@
    "y": 481.95,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F09 Lion Strategic Fund** (L) – Amount (RM)",
+    "label": "B. F09 Lion Strategic Fund** (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f09_lion_strategic_fund_l_amount_rm"
+   "key": "q_b_f09_lion_strategic_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1079,11 +921,12 @@
    "y": 481.95,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F09 Lion Strategic Fund** (L) – Units",
+    "label": "B. F09 Lion Strategic Fund** (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f09_lion_strategic_fund_l_units"
+   "key": "q_b_f09_lion_strategic_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1093,11 +936,12 @@
    "y": 460,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F21 Lion Advanced Strategic Fund (L) – Amount (RM)",
+    "label": "B. F21 Lion Advanced Strategic Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f21_lion_advanced_strategic_fu_tyb2wk"
+   "key": "q_b_f21_lion_advanced_strategic_fu_5ab843"
   },
   {
    "extra": true,
@@ -1107,11 +951,12 @@
    "y": 460,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F21 Lion Advanced Strategic Fund (L) – Units",
+    "label": "B. F21 Lion Advanced Strategic Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f21_lion_advanced_strategic_fu_1axty0l"
+   "key": "q_b_f21_lion_advanced_strategic_fu_5ab843"
   },
   {
    "extra": true,
@@ -1121,11 +966,12 @@
    "y": 428.65,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F27 Lion Equity Global Sustainability Fund (F) – Amount (RM)",
+    "label": "B. F27 Lion Equity Global Sustainability Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f27_lion_equity_global_sustain_4c1h7x"
+   "key": "q_b_f27_lion_equity_global_sustain_vyet2y"
   },
   {
    "extra": true,
@@ -1135,11 +981,12 @@
    "y": 428.65,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F27 Lion Equity Global Sustainability Fund (F) – Units",
+    "label": "B. F27 Lion Equity Global Sustainability Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f27_lion_equity_global_sustain_10jakha"
+   "key": "q_b_f27_lion_equity_global_sustain_vyet2y"
   },
   {
    "extra": true,
@@ -1149,11 +996,12 @@
    "y": 387.65,
    "w": 56.099999999999994,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F29 Lion Dividend Fund (RM-Unhedged) (F) – Amount (RM)",
+    "label": "B. F29 Lion Dividend Fund (RM-Unhedged) (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f29_lion_dividend_fund_rm_unhe_93a7sc"
+   "key": "q_b_f29_lion_dividend_fund_rm_unhe_mxzgwr"
   },
   {
    "extra": true,
@@ -1163,11 +1011,12 @@
    "y": 387.65,
    "w": 49.599999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F29 Lion Dividend Fund (RM-Unhedged) (F) – Units",
+    "label": "B. F29 Lion Dividend Fund (RM-Unhedged) (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f29_lion_dividend_fund_rm_unhe_1vau19p"
+   "key": "q_b_f29_lion_dividend_fund_rm_unhe_mxzgwr"
   },
   {
    "extra": true,
@@ -1177,11 +1026,12 @@
    "y": 616.7,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F10 Lion US-i Fund (F) – Amount (RM)",
+    "label": "B. F10 Lion US-i Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f10_lion_us_i_fund_f_amount_rm"
+   "key": "q_b_f10_lion_us_i_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1191,11 +1041,12 @@
    "y": 616.7,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F10 Lion US-i Fund (F) – Units",
+    "label": "B. F10 Lion US-i Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f10_lion_us_i_fund_f_units"
+   "key": "q_b_f10_lion_us_i_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1205,11 +1056,12 @@
    "y": 594.5,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F11 Lion UK-i Fund (F) – Amount (RM)",
+    "label": "B. F11 Lion UK-i Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f11_lion_uk_i_fund_f_amount_rm"
+   "key": "q_b_f11_lion_uk_i_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1219,11 +1071,12 @@
    "y": 594.5,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F11 Lion UK-i Fund (F) – Units",
+    "label": "B. F11 Lion UK-i Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f11_lion_uk_i_fund_f_units"
+   "key": "q_b_f11_lion_uk_i_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1233,11 +1086,12 @@
    "y": 572.7,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F12 Lion AU-i Fund (F) – Amount (RM)",
+    "label": "B. F12 Lion AU-i Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f12_lion_au_i_fund_f_amount_rm"
+   "key": "q_b_f12_lion_au_i_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1247,11 +1101,12 @@
    "y": 572.7,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F12 Lion AU-i Fund (F) – Units",
+    "label": "B. F12 Lion AU-i Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f12_lion_au_i_fund_f_units"
+   "key": "q_b_f12_lion_au_i_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1261,11 +1116,12 @@
    "y": 550,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F16 Lion Asia Pac Fund (F) – Amount (RM)",
+    "label": "B. F16 Lion Asia Pac Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f16_lion_asia_pac_fund_f_amount_rm"
+   "key": "q_b_f16_lion_asia_pac_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1275,11 +1131,12 @@
    "y": 550,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F16 Lion Asia Pac Fund (F) – Units",
+    "label": "B. F16 Lion Asia Pac Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f16_lion_asia_pac_fund_f_units"
+   "key": "q_b_f16_lion_asia_pac_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1289,11 +1146,12 @@
    "y": 527,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F17 Lion Enhanced Equity Fund (L) – Amount (RM)",
+    "label": "B. F17 Lion Enhanced Equity Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f17_lion_enhanced_equity_fund__32eqm0"
+   "key": "q_b_f17_lion_enhanced_equity_fund__12segsv"
   },
   {
    "extra": true,
@@ -1303,11 +1161,12 @@
    "y": 527,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F17 Lion Enhanced Equity Fund (L) – Units",
+    "label": "B. F17 Lion Enhanced Equity Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f17_lion_enhanced_equity_fund_l_units"
+   "key": "q_b_f17_lion_enhanced_equity_fund__12segsv"
   },
   {
    "extra": true,
@@ -1317,11 +1176,12 @@
    "y": 504.15,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F18 Dana Gemilang (L) – Amount (RM)",
+    "label": "B. F18 Dana Gemilang (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f18_dana_gemilang_l_amount_rm"
+   "key": "q_b_f18_dana_gemilang_l_rm_units"
   },
   {
    "extra": true,
@@ -1331,11 +1191,12 @@
    "y": 504.15,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F18 Dana Gemilang (L) – Units",
+    "label": "B. F18 Dana Gemilang (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f18_dana_gemilang_l_units"
+   "key": "q_b_f18_dana_gemilang_l_rm_units"
   },
   {
    "extra": true,
@@ -1345,11 +1206,12 @@
    "y": 481.95,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F22 Lion Small Mid Cap (L) – Amount (RM)",
+    "label": "B. F22 Lion Small Mid Cap (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f22_lion_small_mid_cap_l_amount_rm"
+   "key": "q_b_f22_lion_small_mid_cap_l_rm_units"
   },
   {
    "extra": true,
@@ -1359,11 +1221,12 @@
    "y": 481.95,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F22 Lion Small Mid Cap (L) – Units",
+    "label": "B. F22 Lion Small Mid Cap (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f22_lion_small_mid_cap_l_units"
+   "key": "q_b_f22_lion_small_mid_cap_l_rm_units"
   },
   {
    "extra": true,
@@ -1373,11 +1236,12 @@
    "y": 460,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F26 Lion ASEAN Fund (L) – Amount (RM)",
+    "label": "B. F26 Lion ASEAN Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f26_lion_asean_fund_l_amount_rm"
+   "key": "q_b_f26_lion_asean_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1387,11 +1251,12 @@
    "y": 460,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F26 Lion ASEAN Fund (L) – Units",
+    "label": "B. F26 Lion ASEAN Fund (L) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f26_lion_asean_fund_l_units"
+   "key": "q_b_f26_lion_asean_fund_l_rm_units"
   },
   {
    "extra": true,
@@ -1401,11 +1266,12 @@
    "y": 428.65,
    "w": 56.400000000000034,
    "size": 8.5,
+   "route": "rm",
    "item": {
-    "label": "B. F28 Lion Physical Gold Fund (F) – Amount (RM)",
+    "label": "B. F28 Lion Physical Gold Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f28_lion_physical_gold_fund_f__1y8h478"
+   "key": "q_b_f28_lion_physical_gold_fund_f_rm_units"
   },
   {
    "extra": true,
@@ -1415,11 +1281,12 @@
    "y": 428.65,
    "w": 56.99999999999994,
    "size": 8.5,
+   "route": "units",
    "item": {
-    "label": "B. F28 Lion Physical Gold Fund (F) – Units",
+    "label": "B. F28 Lion Physical Gold Fund (F) – RM / Units",
     "kind": "text"
    },
-   "key": "q_b_f28_lion_physical_gold_fund_f_units"
+   "key": "q_b_f28_lion_physical_gold_fund_f_rm_units"
   },
   {
    "extra": true,

@@ -259,6 +259,7 @@ export async function buildLayout(form, fix = {}) {
           // a list of keys stacks them on separate lines inside the cell (e.g. a two-line address)
           if (row.map && Array.isArray(row.map[c])) row.map[c].forEach((key, i) => layout.push({ ...cell, key, size: row.size || cell.size, y: row.top - 8.5 - i * 8 }));
           else if (row.map && row.map[c]) layout.push({ ...cell, key: row.map[c] });
+          else if (g.merge) items.push({ extra: true, ...cell, route: c === 0 ? 'rm' : 'units', item: { label: `${row.label} – ${g.merge}`, kind: 'text' } }); // one answer, written into whichever column fits
           else items.push({ extra: true, ...cell, item: { label: `${row.label} – ${g.heads[c]}`, kind: 'text' } });
         }
       }

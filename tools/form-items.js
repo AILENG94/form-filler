@@ -194,7 +194,7 @@ export function keyItems(items) {
     }
     let key = seen.get(k);
     // continuation lines share the key of the line above
-    if (f.cont && out.length && out.at(-1).item.label === f.item.label) key = out.at(-1).key;
+    if ((f.cont || f.route === 'units') && out.length && out.at(-1).item.label === f.item.label) key = out.at(-1).key;
     out.push({ ...f, key });
   }
   return out;

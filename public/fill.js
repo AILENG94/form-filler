@@ -72,7 +72,13 @@ export function valueFor(field, customer, opts) {
     return actual && actual === String(field.when || '').toLowerCase() ? 'X' : '';
   }
   if (field.type === 'static') return field.text || '';
-  const v = resolveValue(field.key, customer, opts);
+  let v = resolveValue(field.key, customer, opts);
+  // One "RM / Units" answer goes into the RM column, or the Units column when it says units / all units.
+  if (field.route) {
+    const isUnits = /unit/i.test(v);
+    if ((field.route === 'units') !== isUnits) return '';
+    return isUnits ? v.replace(/^([\d.,]+)\s*units?$/i, '$1').trim() : v.replace(/^\s*RM\s*/i, '').trim();
+  }
   // An "Others: ____" box is written only when the value is not one of the ticked choices.
   if (field.skipIf && field.skipIf.split('|').includes(v.toLowerCase())) return '';
   // "(if other than Life Assured)" boxes stay blank when it is the same person.
